@@ -1,0 +1,71 @@
+/* Airwork Framework - Pagination Component */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination li {
+  display: inline-block;
+}
+
+.pagination a,
+.pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination a:hover,
+.pagination button:hover {
+  background: var(--hover);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.pagination .active a,
+.pagination .active button {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.pagination .disabled a,
+.pagination .disabled button {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pagination-lg a,
+.pagination-lg button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.pagination-sm a,
+.pagination-sm button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}

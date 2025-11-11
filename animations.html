@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animations - Airwork Framework</title>
+  <link rel="stylesheet" href="../nexui/nexui.css">
+  <style>
+    body {
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .demo-box {
+      width: 120px;
+      height: 120px;
+      background: var(--color-primary);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .animation-section {
+      margin-bottom: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="mb-4">Airwork Animations</h1>
+    <p class="text-secondary mb-6">Interactive animations and transitions</p>
+
+    <div class="animation-section">
+      <h2 class="mb-4">Continuous Animations</h2>
+      <div class="flex gap-4 flex-wrap">
+        <div class="demo-box animate-spin">Spin</div>
+        <div class="demo-box animate-pulse">Pulse</div>
+        <div class="demo-box animate-bounce">Bounce</div>
+        <div class="demo-box animate-ping" style="position: relative;">
+          <span style="position: relative; z-index: 1;">Ping</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="animation-section">
+      <h2 class="mb-4">Entrance Animations (Click to replay)</h2>
+      <div class="flex gap-4 flex-wrap">
+        <div class="demo-box animate-fade-in" onclick="this.style.animation='none'; setTimeout(() => this.style.animation='', 10)">
+          Fade In
+        </div>
+        <div class="demo-box animate-slide-in-up" onclick="this.style.animation='none'; setTimeout(() => this.style.animation='', 10)">
+          Slide Up
+        </div>
+        <div class="demo-box animate-slide-in-left" onclick="this.style.animation='none'; setTimeout(() => this.style.animation='', 10)">
+          Slide Left
+        </div>
+        <div class="demo-box animate-zoom-in" onclick="this.style.animation='none'; setTimeout(() => this.style.animation='', 10)">
+          Zoom In
+        </div>
+        <div class="demo-box animate-shake" onclick="this.style.animation='none'; setTimeout(() => this.style.animation='', 10)">
+          Shake
+        </div>
+      </div>
+    </div>
+
+    <div class="animation-section">
+      <h2 class="mb-4">Hover Effects</h2>
+      <div class="flex gap-4 flex-wrap">
+        <div class="demo-box hover-lift">Hover Lift</div>
+        <div class="demo-box hover-scale">Hover Scale</div>
+        <div class="demo-box hover-glow">Hover Glow</div>
+      </div>
+    </div>
+
+    <div class="animation-section">
+      <h2 class="mb-4">Progress Bars</h2>
+      <div class="flex flex-column gap-4">
+        <div>
+          <p class="mb-2">Default Progress</p>
+          <div class="progress">
+            <div class="progress-bar" style="width: 70%"></div>
+          </div>
+        </div>
+        <div>
+          <p class="mb-2">Striped & Animated</p>
+          <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 45%"></div>
+          </div>
+        </div>
+        <div>
+          <p class="mb-2">Success Progress</p>
+          <div class="progress progress-lg">
+            <div class="progress-bar progress-bar-success" style="width: 85%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animation-section">
+      <h2 class="mb-4">Pagination</h2>
+      <ul class="pagination">
+        <li class="disabled"><button>‹</button></li>
+        <li><button>1</button></li>
+        <li class="active"><button>2</button></li>
+        <li><button>3</button></li>
+        <li><button>4</button></li>
+        <li><button>5</button></li>
+        <li><button>›</button></li>
+      </ul>
+    </div>
+
+    <div class="animation-section">
+      <h2 class="mb-4">Breadcrumbs</h2>
+      <nav>
+        <ul class="breadcrumb">
+          <li><a href="#">Home</a><span class="breadcrumb-separator"></span></li>
+          <li><a href="#">Library</a><span class="breadcrumb-separator"></span></li>
+          <li class="active">Data</li>
+        </ul>
+      </nav>
+      
+      <ul class="breadcrumb breadcrumb-arrow mt-3">
+        <li><a href="#">Docs</a><span class="breadcrumb-separator"></span></li>
+        <li><a href="#">Components</a><span class="breadcrumb-separator"></span></li>
+        <li class="active">Buttons</li>
+      </ul>
+    </div>
+
+    <div class="animation-section">
+      <h2 class="mb-4">Tooltips</h2>
+      <div class="flex gap-6 flex-wrap">
+        <div class="tooltip tooltip-top">
+          <button class="btn btn-primary">Hover Top</button>
+          <span class="tooltip-content">This is a top tooltip</span>
+        </div>
+        <div class="tooltip tooltip-bottom">
+          <button class="btn btn-secondary">Hover Bottom</button>
+          <span class="tooltip-content">This is a bottom tooltip</span>
+        </div>
+        <div class="tooltip tooltip-left">
+          <button class="btn btn-outline">Hover Left</button>
+          <span class="tooltip-content">This is a left tooltip</span>
+        </div>
+        <div class="tooltip tooltip-right tooltip-dark">
+          <button class="btn btn-ghost">Hover Right</button>
+          <span class="tooltip-content">Dark tooltip variant</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexUI Framework - Документация</title>
+  <link rel="stylesheet" href="nexui.css">
+  <style>
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .docs-container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .docs-sidebar {
+      position: sticky;
+      top: 2rem;
+      height: fit-content;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--border-primary);
+    }
+    
+    .docs-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .docs-nav-section {
+      margin-bottom: 1rem;
+    }
+    
+    .docs-nav-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .docs-nav-link {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+    
+    .docs-nav-link:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-heading);
+    }
+    
+    .docs-nav-link.active {
+      background: var(--color-primary);
+      color: white;
+    }
+    
+    .docs-content {
+      max-width: 900px;
+    }
+    
+    .docs-section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 2rem;
+    }
+    
+    .docs-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-primary);
+    }
+    
+    .docs-section h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .docs-section p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    
+    .docs-section ul {
+      color: var(--text-secondary);
+    }
+    
+    /* Updated code block to use inverted colors from CSS variables */
+    .code-block {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+    }
+    
+    .code-block pre {
+      margin: 0;
+      color: var(--code-text);
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    
+    .code-block code {
+      color: var(--code-text);
+    }
+    
+    .copy-button {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 0.5rem 1rem;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+      opacity: 0.8;
+    }
+    
+    .copy-button:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+    
+    .copy-button.copied {
+      background: var(--color-success);
+    }
+    
+    .example-preview {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 1.5rem 0;
+    }
+    
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    
+    .color-box {
+      height: 100px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-primary);
+      display: flex;
+      align-items: end;
+      padding: 0.75rem;
+    }
+    
+    .color-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+    
+    @media (max-width: 768px) {
+      .docs-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .docs-sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Navigation -->
+  <nav class="navbar" style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-primary);">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <a href="index.html" style="color: var(--color-primary);" class="text-2xl font-bold text-decoration-none">NexUI</a>
+      </div>
+      <button class="navbar-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-menu">
+        <a href="index.html" class="navbar-link">Главная</a>
+        <a href="index.html#demos" class="navbar-link">Демо</a>
+        <a href="index.html#examples" class="navbar-link">Примеры</a>
+        <a href="docs.html" class="navbar-link active">Документация</a>
+        <!-- Fixed theme toggle button to use data-theme attribute -->
+        <button id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme" style="margin-left: 1rem;">
+          <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-container">
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar">
+      <div class="docs-nav">
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">Начало</div>
+          <a href="#getting-started" class="docs-nav-link">Быстрый старт</a>
+          <a href="#installation" class="docs-nav-link">Установка</a>
+        </div>
+        
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">Утилиты</div>
+          <a href="#display" class="docs-nav-link">Display</a>
+          <a href="#flexbox" class="docs-nav-link">Flexbox</a>
+          <a href="#grid" class="docs-nav-link">Grid</a>
+          <a href="#spacing" class="docs-nav-link">Spacing</a>
+          <a href="#typography" class="docs-nav-link">Typography</a>
+          <a href="#colors" class="docs-nav-link">Colors</a>
+        </div>
+        
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">Компоненты</div>
+          <a href="#buttons" class="docs-nav-link">Кнопки</a>
+          <a href="#cards" class="docs-nav-link">Карточки</a>
+          <a href="#forms" class="docs-nav-link">Формы</a>
+          <a href="#modals" class="docs-nav-link">Модальные окна</a>
+          <a href="#alerts" class="docs-nav-link">Уведомления</a>
+          <a href="#badges" class="docs-nav-link">Бейджи</a>
+        </div>
+        
+        <div class="docs-nav-section">
+          <div class="docs-nav-title">JavaScript</div>
+          <a href="#js-modals" class="docs-nav-link">Модальные окна</a>
+          <a href="#js-dropdowns" class="docs-nav-link">Выпадающие меню</a>
+          <a href="#js-tabs" class="docs-nav-link">Вкладки</a>
+          <a href="#js-toast" class="docs-nav-link">Всплывающие уведомления</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-content">
+      <!-- Getting Started -->
+      <section id="getting-started" class="docs-section">
+        <h2>Быстрый старт</h2>
+        <p>NexUI - это современный CSS/JS фреймворк для быстрой разработки красивых интерфейсов. Он включает утилитарные классы, готовые компоненты и JavaScript API для интерактивных элементов.</p>
+        
+        <h3>Основные возможности</h3>
+        <ul class="list-disc pl-6 text-secondary mb-4 space-y-2">
+          <li>Более 500+ утилитарных классов</li>
+          <li>50+ готовых компонентов</li>
+          <li>Встроенная темная тема</li>
+          <li>Адаптивный дизайн</li>
+          <li>JavaScript API для интерактивности</li>
+          <li>Легко кастомизируется</li>
+        </ul>
+      </section>
+
+      <!-- Installation -->
+      <section id="installation" class="docs-section">
+        <h2>Установка</h2>
+        <p>Подключите NexUI в ваш проект, добавив ссылку на CSS файл в секцию head:</p>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;link rel="stylesheet" href="nexui.css"&gt;</code></pre>
+        </div>
+        
+        <p>Для интерактивных компонентов подключите JavaScript файлы перед закрывающим тегом body:</p>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;script src="nexui/js/modal.js"&gt;&lt;/script&gt;
+&lt;script src="nexui/js/dropdown.js"&gt;&lt;/script&gt;
+&lt;script src="nexui/js/tabs.js"&gt;&lt;/script&gt;
+&lt;script src="nexui/js/toast.js"&gt;&lt;/script&gt;
+&lt;script src="nexui/js/accordion.js"&gt;&lt;/script&gt;
+&lt;script src="nexui/js/navbar.js"&gt;&lt;/script&gt;
+&lt;script src="nexui/nexui.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Display -->
+      <section id="display" class="docs-section">
+        <h2>Display</h2>
+        <p>Утилиты для управления типом отображения элементов.</p>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="block"&gt;Block&lt;/div&gt;
+&lt;div class="inline-block"&gt;Inline Block&lt;/div&gt;
+&lt;div class="inline"&gt;Inline&lt;/div&gt;
+&lt;div class="flex"&gt;Flex&lt;/div&gt;
+&lt;div class="inline-flex"&gt;Inline Flex&lt;/div&gt;
+&lt;div class="grid"&gt;Grid&lt;/div&gt;
+&lt;div class="hidden"&gt;Hidden&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Flexbox -->
+      <section id="flexbox" class="docs-section">
+        <h2>Flexbox</h2>
+        <p>Полный набор утилит для работы с Flexbox.</p>
+        
+        <h3>Направление</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="flex flex-row"&gt;...&lt;/div&gt;
+&lt;div class="flex flex-col"&gt;...&lt;/div&gt;
+&lt;div class="flex flex-row-reverse"&gt;...&lt;/div&gt;
+&lt;div class="flex flex-col-reverse"&gt;...&lt;/div&gt;</code></pre>
+        </div>
+        
+        <h3>Выравнивание</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="flex justify-start"&gt;...&lt;/div&gt;
+&lt;div class="flex justify-center"&gt;...&lt;/div&gt;
+&lt;div class="flex justify-end"&gt;...&lt;/div&gt;
+&lt;div class="flex justify-between"&gt;...&lt;/div&gt;
+&lt;div class="flex justify-around"&gt;...&lt;/div&gt;
+
+&lt;div class="flex items-start"&gt;...&lt;/div&gt;
+&lt;div class="flex items-center"&gt;...&lt;/div&gt;
+&lt;div class="flex items-end"&gt;...&lt;/div&gt;</code></pre>
+        </div>
+        
+        <h3>Gap</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="flex gap-2"&gt;...&lt;/div&gt;
+&lt;div class="flex gap-4"&gt;...&lt;/div&gt;
+&lt;div class="flex gap-x-4 gap-y-2"&gt;...&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Grid -->
+      <section id="grid" class="docs-section">
+        <h2>Grid</h2>
+        <p>Создавайте мощные grid-макеты с помощью утилитарных классов.</p>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;
+  &lt;div&gt;Item 1&lt;/div&gt;
+  &lt;div&gt;Item 2&lt;/div&gt;
+  &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        
+        <div class="example-preview">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="card"><div class="card-body">Item 1</div></div>
+            <div class="card"><div class="card-body">Item 2</div></div>
+            <div class="card"><div class="card-body">Item 3</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spacing -->
+      <section id="spacing" class="docs-section">
+        <h2>Spacing</h2>
+        <p>Классы для управления отступами (margin) и внутренними отступами (padding).</p>
+        
+        <h3>Padding</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="p-4"&gt;Padding со всех сторон&lt;/div&gt;
+&lt;div class="px-6"&gt;Padding слева и справа&lt;/div&gt;
+&lt;div class="py-4"&gt;Padding сверху и снизу&lt;/div&gt;
+&lt;div class="pt-8"&gt;Padding сверху&lt;/div&gt;
+&lt;div class="pr-8"&gt;Padding справа&lt;/div&gt;
+&lt;div class="pb-8"&gt;Padding снизу&lt;/div&gt;
+&lt;div class="pl-8"&gt;Padding слева&lt;/div&gt;</code></pre>
+        </div>
+        
+        <h3>Margin</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="m-4"&gt;Margin со всех сторон&lt;/div&gt;
+&lt;div class="mx-auto"&gt;Центрирование&lt;/div&gt;
+&lt;div class="my-8"&gt;Margin сверху и снизу&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Typography -->
+      <section id="typography" class="docs-section">
+        <h2>Typography</h2>
+        <p>Утилиты для работы с текстом и типографикой.</p>
+        
+        <h3>Размер текста</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;p class="text-xs"&gt;Extra small text&lt;/p&gt;
+&lt;p class="text-sm"&gt;Small text&lt;/p&gt;
+&lt;p class="text-base"&gt;Base text&lt;/p&gt;
+&lt;p class="text-lg"&gt;Large text&lt;/p&gt;
+&lt;p class="text-xl"&gt;Extra large text&lt;/p&gt;
+&lt;p class="text-2xl"&gt;2X large text&lt;/p&gt;
+&lt;p class="text-4xl"&gt;4X large text&lt;/p&gt;</code></pre>
+        </div>
+        
+        <h3>Начертание</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;p class="font-normal"&gt;Normal weight&lt;/p&gt;
+&lt;p class="font-medium"&gt;Medium weight&lt;/p&gt;
+&lt;p class="font-semibold"&gt;Semibold weight&lt;/p&gt;
+&lt;p class="font-bold"&gt;Bold weight&lt;/p&gt;</code></pre>
+        </div>
+        
+        <h3>Выравнивание</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;p class="text-left"&gt;Left aligned&lt;/p&gt;
+&lt;p class="text-center"&gt;Center aligned&lt;/p&gt;
+&lt;p class="text-right"&gt;Right aligned&lt;/p&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Colors -->
+      <section id="colors" class="docs-section">
+        <h2>Colors</h2>
+        <p>Цветовая палитра фреймворка с семантическими названиями.</p>
+        
+        <h3>Цвета текста</h3>
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;p class="text-primary"&gt;Primary text&lt;/p&gt;
+&lt;p class="text-secondary"&gt;Secondary text&lt;/p&gt;
+&lt;p class="text-heading"&gt;Heading text&lt;/p&gt;
+&lt;p class="text-success"&gt;Success text&lt;/p&gt;
+&lt;p class="text-warning"&gt;Warning text&lt;/p&gt;
+&lt;p class="text-danger"&gt;Danger text&lt;/p&gt;</code></pre>
+        </div>
+        
+        <h3>Цвета фона</h3>
+        <div class="color-grid">
+          <div class="color-box" style="background: var(--color-primary);">
+            <span class="color-label">Primary</span>
+          </div>
+          <div class="color-box" style="background: var(--color-secondary);">
+            <span class="color-label">Secondary</span>
+          </div>
+          <div class="color-box" style="background: var(--color-accent);">
+            <span class="color-label">Accent</span>
+          </div>
+          <div class="color-box" style="background: var(--color-success);">
+            <span class="color-label">Success</span>
+          </div>
+          <div class="color-box" style="background: var(--color-warning);">
+            <span class="color-label">Warning</span>
+          </div>
+          <div class="color-box" style="background: var(--color-danger);">
+            <span class="color-label">Danger</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <section id="buttons" class="docs-section">
+        <h2>Кнопки</h2>
+        <p>Различные стили и размеры кнопок для любых целей.</p>
+        
+        <h3>Варианты</h3>
+        <div class="example-preview">
+          <div class="flex flex-wrap gap-3">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-success">Success</button>
+            <button class="btn btn-danger">Danger</button>
+          </div>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-outline"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-ghost"&gt;Ghost&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger&lt;/button&gt;</code></pre>
+        </div>
+        
+        <h3>Размеры</h3>
+        <div class="example-preview">
+          <div class="flex flex-wrap items-center gap-3">
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary">Default</button>
+            <button class="btn btn-primary btn-lg">Large</button>
+          </div>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;button class="btn btn-primary btn-sm"&gt;Small&lt;/button&gt;
+&lt;button class="btn btn-primary"&gt;Default&lt;/button&gt;
+&lt;button class="btn btn-primary btn-lg"&gt;Large&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section id="cards" class="docs-section">
+        <h2>Карточки</h2>
+        <p>Гибкие контейнеры для отображения контента.</p>
+        
+        <div class="example-preview">
+          <div class="card max-w-sm">
+            <div class="card-header">
+              <h3 class="card-title">Card Title</h3>
+              <p class="card-description">Card subtitle or description</p>
+            </div>
+            <div class="card-body">
+              <p class="text-secondary">This is the main content area of the card. You can put any content here.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary">Action</button>
+              <button class="btn btn-ghost">Cancel</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="card"&gt;
+  &lt;div class="card-header"&gt;
+    &lt;h3 class="card-title"&gt;Card Title&lt;/h3&gt;
+    &lt;p class="card-description"&gt;Card subtitle&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;p&gt;Card content goes here&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card-footer"&gt;
+    &lt;button class="btn btn-primary"&gt;Action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Forms -->
+      <section id="forms" class="docs-section">
+        <h2>Формы</h2>
+        <p>Красиво оформленные элементы форм с поддержкой валидации.</p>
+        
+        <div class="example-preview">
+          <div class="flex flex-col gap-4 max-w-md">
+            <input type="text" class="input" placeholder="Обычный input">
+            <input type="text" class="input input-success" placeholder="Success state">
+            <input type="text" class="input input-error" placeholder="Error state">
+            <textarea class="input textarea" placeholder="Текстовое поле"></textarea>
+            <button class="btn btn-primary w-full">Отправить</button>
+          </div>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;input type="text" class="input" placeholder="Enter text"&gt;
+&lt;input type="text" class="input input-success" placeholder="Success"&gt;
+&lt;input type="text" class="input input-error" placeholder="Error"&gt;
+&lt;textarea class="input textarea" placeholder="Message"&gt;&lt;/textarea&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Modals -->
+      <section id="modals" class="docs-section">
+        <h2>Модальные окна</h2>
+        <p>Всплывающие диалоговые окна для важных действий.</p>
+        
+        <div class="example-preview">
+          <button class="btn btn-primary" data-modal-target="#demo-modal">Открыть модальное окно</button>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;!-- Trigger --&gt;
+&lt;button class="btn btn-primary" data-modal-target="#my-modal"&gt;
+  Open Modal
+&lt;/button&gt;
+
+&lt;!-- Modal --&gt;
+&lt;div class="modal-overlay" id="my-modal" style="display: none;"&gt;
+  &lt;div class="modal"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h3 class="modal-title"&gt;Modal Title&lt;/h3&gt;
+      &lt;button class="modal-close" data-modal-close&gt;&times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;
+      &lt;p&gt;Modal content goes here&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button class="btn btn-primary"&gt;Confirm&lt;/button&gt;
+      &lt;button class="btn btn-ghost" data-modal-close&gt;Cancel&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Alerts -->
+      <section id="alerts" class="docs-section">
+        <h2>Уведомления</h2>
+        <p>Контекстные сообщения для пользователей.</p>
+        
+        <div class="example-preview">
+          <div class="flex flex-col gap-3">
+            <div class="alert alert-success">
+              <div class="alert-content">
+                <div class="alert-title">Успех!</div>
+                <div class="alert-description">Операция выполнена успешно.</div>
+              </div>
+            </div>
+            <div class="alert alert-warning">
+              <div class="alert-content">
+                <div class="alert-title">Внимание!</div>
+                <div class="alert-description">Пожалуйста, проверьте введенные данные.</div>
+              </div>
+            </div>
+            <div class="alert alert-danger">
+              <div class="alert-content">
+                <div class="alert-title">Ошибка!</div>
+                <div class="alert-description">Что-то пошло не так.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="alert alert-success"&gt;
+  &lt;div class="alert-content"&gt;
+    &lt;div class="alert-title"&gt;Success!&lt;/div&gt;
+    &lt;div class="alert-description"&gt;Operation completed.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Badges -->
+      <section id="badges" class="docs-section">
+        <h2>Бейджи</h2>
+        <p>Маленькие индикаторы статуса и метки.</p>
+        
+        <div class="example-preview">
+          <div class="flex flex-wrap gap-3">
+            <span class="badge badge-primary">Primary</span>
+            <span class="badge badge-secondary">Secondary</span>
+            <span class="badge badge-success">Success</span>
+            <span class="badge badge-warning">Warning</span>
+            <span class="badge badge-danger">Danger</span>
+            <span class="badge badge-info">Info</span>
+          </div>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;span class="badge badge-primary"&gt;Primary&lt;/span&gt;
+&lt;span class="badge badge-secondary"&gt;Secondary&lt;/span&gt;
+&lt;span class="badge badge-success"&gt;Success&lt;/span&gt;
+&lt;span class="badge badge-warning"&gt;Warning&lt;/span&gt;
+&lt;span class="badge badge-danger"&gt;Danger&lt;/span&gt;
+&lt;span class="badge badge-info"&gt;Info&lt;/span&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- JavaScript - Modals -->
+      <section id="js-modals" class="docs-section">
+        <h2>JavaScript API - Модальные окна</h2>
+        <p>Управление модальными окнами через JavaScript.</p>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>// Получить модальное окно
+const modal = document.querySelector('#my-modal');
+
+// Открыть
+modal._nexModal.open();
+
+// Закрыть
+modal._nexModal.close();
+
+// Переключить
+modal._nexModal.toggle();</code></pre>
+        </div>
+      </section>
+
+      <!-- JavaScript - Dropdowns -->
+      <section id="js-dropdowns" class="docs-section">
+        <h2>JavaScript API - Выпадающие меню</h2>
+        <p>Выпадающие меню автоматически инициализируются при использовании data-атрибутов.</p>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-primary" data-dropdown-trigger&gt;
+    Открыть меню
+  &lt;/button&gt;
+  &lt;div class="dropdown-menu"&gt;
+    &lt;div class="dropdown-item"&gt;Пункт 1&lt;/div&gt;
+    &lt;div class="dropdown-item"&gt;Пункт 2&lt;/div&gt;
+    &lt;div class="dropdown-divider"&gt;&lt;/div&gt;
+    &lt;div class="dropdown-item danger"&gt;Удалить&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- JavaScript - Tabs -->
+      <section id="js-tabs" class="docs-section">
+        <h2>JavaScript API - Вкладки</h2>
+        <p>Интерактивные вкладки с переключением контента.</p>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>&lt;div data-tabs&gt;
+  &lt;div class="tabs-list"&gt;
+    &lt;button class="tabs-trigger" data-tab&gt;Tab 1&lt;/button&gt;
+    &lt;button class="tabs-trigger" data-tab&gt;Tab 2&lt;/button&gt;
+    &lt;button class="tabs-trigger" data-tab&gt;Tab 3&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="tabs-content" data-tab-panel&gt;Content 1&lt;/div&gt;
+  &lt;div class="tabs-content" data-tab-panel&gt;Content 2&lt;/div&gt;
+  &lt;div class="tabs-content" data-tab-panel&gt;Content 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- JavaScript - Toast -->
+      <section id="js-toast" class="docs-section">
+        <h2>JavaScript API - Всплывающие уведомления</h2>
+        <p>Показывайте временные уведомления пользователям.</p>
+        
+        <div class="example-preview">
+          <div class="flex flex-wrap gap-3">
+            <button class="btn btn-success" onclick="nexToast.success('Успешно!')">Success</button>
+            <button class="btn btn-danger" onclick="nexToast.error('Ошибка!')">Error</button>
+            <button class="btn btn-primary" onclick="nexToast.info('Информация')">Info</button>
+            <button class="btn btn-outline" onclick="nexToast.warning('Предупреждение')">Warning</button>
+          </div>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>// Простые уведомления
+nexToast.success('Действие выполнено!');
+nexToast.error('Что-то пошло не так!');
+nexToast.warning('Будьте осторожны!');
+nexToast.info('Вот информация.');
+
+// С настройками
+nexToast.show({
+  message: 'Пользовательское уведомление',
+  type: 'success',
+  duration: 5000,
+  dismissible: true
+});</code></pre>
+        </div>
+      </section>
+
+      <!-- Theme Toggle -->
+      <section id="theme" class="docs-section">
+        <h2>Темы</h2>
+        <p>NexUI поддерживает светлую и темную тему. Переключайте темы через JavaScript API.</p>
+        
+        <div class="example-preview">
+          <button class="btn btn-primary" onclick="NexUI.toggleTheme()">Переключить тему</button>
+        </div>
+        
+        <div class="code-block">
+          <button class="copy-button" onclick="copyCode(this)">Копировать</button>
+          <pre><code>// Переключить тему
+NexUI.toggleTheme();
+
+// Установить конкретную тему
+NexUI.setTheme('light');
+NexUI.setTheme('dark');
+
+// Получить текущую тему
+const currentTheme = NexUI.getTheme();</code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Demo Modal -->
+  <div class="modal-overlay" id="demo-modal" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Пример модального окна</h3>
+        <button class="modal-close" data-modal-close>&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary);">Это пример модального окна. Вы можете закрыть его, нажав на кнопку закрытия, кликнув вне окна или нажав клавишу Escape.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-modal-close>Понятно</button>
+        <button class="btn btn-ghost" data-modal-close>Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="nexui/nexui.js"></script>
+  <script src="nexui/js/theme.js"></script>
+  <script>
+    // Copy code functionality
+    function copyCode(button) {
+      const codeBlock = button.parentElement;
+      const code = codeBlock.querySelector('pre code').textContent;
+      
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = button.textContent;
+        button.textContent = 'Скопировано!';
+        button.classList.add('copied');
+        
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Active link highlighting on scroll
+    const sections = document.querySelectorAll('.docs-section');
+    const navLinks = document.querySelectorAll('.docs-nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= (sectionTop - 200)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIconMoon = document.getElementById('theme-icon-moon');
+    const themeIconSun = document.getElementById('theme-icon-sun');
+    const body = document.body;
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.setAttribute('data-theme', savedTheme);
+    updateThemeIcons(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcons(newTheme);
+    });
+
+    function updateThemeIcons(theme) {
+      if (theme === 'dark') {
+        themeIconMoon.style.display = 'block';
+        themeIconSun.style.display = 'none';
+      } else {
+        themeIconMoon.style.display = 'none';
+        themeIconSun.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>

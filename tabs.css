@@ -1,0 +1,66 @@
+/**
+ * Tabs Component Styles
+ * Tabbed interfaces
+ */
+
+.tabs {
+  width: 100%;
+}
+
+.tabs-list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--border-primary);
+  overflow-x: auto;
+}
+
+.tabs-trigger {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tabs-trigger:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+.tabs-trigger.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.tabs-trigger:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+.tabs-content {
+  padding: var(--space-6) 0;
+}
+
+/* Tabs Variants */
+.tabs-pills .tabs-list {
+  border-bottom: none;
+  background-color: var(--bg-tertiary);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+}
+
+.tabs-pills .tabs-trigger {
+  border-radius: var(--radius-md);
+  border-bottom: none;
+}
+
+.tabs-pills .tabs-trigger.active {
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}

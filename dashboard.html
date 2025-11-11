@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - NexUI</title>
+  <link rel="stylesheet" href="../nexui.css">
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="navbar navbar-sticky">
+    <div class="container flex items-center justify-between">
+      <a href="landing.html" class="navbar-brand">
+        <span class="text-xl font-bold text-primary">Nex</span><span class="text-xl font-bold">UI</span>
+      </a>
+      <div class="navbar-nav">
+        <a href="#" class="navbar-link active">Dashboard</a>
+        <a href="#" class="navbar-link">Analytics</a>
+        <a href="#" class="navbar-link">Projects</a>
+        <a href="#" class="navbar-link">Settings</a>
+        <div class="dropdown">
+          <button class="btn btn-ghost btn-sm" data-dropdown-trigger>
+            Account ▼
+          </button>
+          <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-header">My Account</div>
+            <div class="dropdown-item">Profile</div>
+            <div class="dropdown-item">Settings</div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item danger">Logout</div>
+          </div>
+        </div>
+      </div>
+      <button class="navbar-toggle">☰</button>
+    </div>
+  </nav>
+
+  <div class="container py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-heading mb-2">Dashboard</h1>
+      <p class="text-secondary">Welcome back! Here's what's happening with your projects.</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-secondary">Total Users</span>
+            <span class="badge badge-success">+12%</span>
+          </div>
+          <div class="text-3xl font-bold text-heading mb-1">2,543</div>
+          <div class="text-xs text-tertiary">vs last month</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-secondary">Revenue</span>
+            <span class="badge badge-success">+8%</span>
+          </div>
+          <div class="text-3xl font-bold text-heading mb-1">$45,231</div>
+          <div class="text-xs text-tertiary">vs last month</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-secondary">Projects</span>
+            <span class="badge badge-warning">-3%</span>
+          </div>
+          <div class="text-3xl font-bold text-heading mb-1">12</div>
+          <div class="text-xs text-tertiary">vs last month</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-secondary">Active Now</span>
+            <span class="badge badge-success">Live</span>
+          </div>
+          <div class="text-3xl font-bold text-heading mb-1">573</div>
+          <div class="text-xs text-tertiary">users online</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Recent Activity -->
+      <div class="lg:col-span-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Activity</h2>
+            <p class="card-description">Your latest project updates</p>
+          </div>
+          <div class="card-body">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-start gap-4 pb-4 border-b border-primary">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-semibold">
+                  JD
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-medium text-primary">John Doe</span>
+                    <span class="text-xs text-tertiary">2h ago</span>
+                  </div>
+                  <p class="text-sm text-secondary">Created a new project "Mobile App Redesign"</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 pb-4 border-b border-primary">
+                <div class="w-10 h-10 rounded-full bg-success flex items-center justify-center text-white font-semibold">
+                  SM
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-medium text-primary">Sarah Miller</span>
+                    <span class="text-xs text-tertiary">4h ago</span>
+                  </div>
+                  <p class="text-sm text-secondary">Completed task "Design System Update"</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 pb-4 border-b border-primary">
+                <div class="w-10 h-10 rounded-full bg-warning flex items-center justify-center text-white font-semibold">
+                  MJ
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-medium text-primary">Mike Johnson</span>
+                    <span class="text-xs text-tertiary">6h ago</span>
+                  </div>
+                  <p class="text-sm text-secondary">Added 3 new team members to "Dashboard Project"</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-info flex items-center justify-center text-white font-semibold">
+                  AB
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-medium text-primary">Anna Brown</span>
+                    <span class="text-xs text-tertiary">8h ago</span>
+                  </div>
+                  <p class="text-sm text-secondary">Deployed version 2.0 to production</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-ghost btn-sm">View All Activity</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions & Notifications -->
+      <div class="flex flex-col gap-6">
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Quick Actions</h3>
+          </div>
+          <div class="card-body flex flex-col gap-2">
+            <button class="btn btn-primary btn-full">Create New Project</button>
+            <button class="btn btn-outline btn-full">Invite Team Member</button>
+            <button class="btn btn-outline btn-full">Generate Report</button>
+            <button class="btn btn-outline btn-full">View Analytics</button>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Notifications</h3>
+            <span class="badge badge-danger">3</span>
+          </div>
+          <div class="card-body flex flex-col gap-3">
+            <div class="alert alert-warning">
+              <div class="alert-content">
+                <div class="alert-description">Server maintenance scheduled for tonight</div>
+              </div>
+            </div>
+            <div class="alert alert-info">
+              <div class="alert-content">
+                <div class="alert-description">New features available in v2.0</div>
+              </div>
+            </div>
+            <div class="alert alert-success">
+              <div class="alert-content">
+                <div class="alert-description">Backup completed successfully</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Table -->
+    <div class="card mt-8">
+      <div class="card-header">
+        <h2 class="card-title">Recent Projects</h2>
+        <p class="card-description">Manage your active projects</p>
+      </div>
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Status</th>
+              <th>Progress</th>
+              <th>Team</th>
+              <th>Due Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="font-medium text-primary">Website Redesign</div>
+              </td>
+              <td>
+                <span class="badge badge-success">Active</span>
+              </td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 bg-tertiary rounded-full h-2">
+                    <div class="bg-success h-2 rounded-full" style="width: 75%"></div>
+                  </div>
+                  <span class="text-xs text-secondary">75%</span>
+                </div>
+              </td>
+              <td>
+                <div class="flex -space-x-2">
+                  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs border-2 border-elevated">JD</div>
+                  <div class="w-8 h-8 rounded-full bg-success flex items-center justify-center text-white text-xs border-2 border-elevated">SM</div>
+                  <div class="w-8 h-8 rounded-full bg-warning flex items-center justify-center text-white text-xs border-2 border-elevated">+2</div>
+                </div>
+              </td>
+              <td class="text-sm text-secondary">Dec 15, 2025</td>
+              <td>
+                <button class="btn btn-ghost btn-sm">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="font-medium text-primary">Mobile App</div>
+              </td>
+              <td>
+                <span class="badge badge-warning">In Progress</span>
+              </td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 bg-tertiary rounded-full h-2">
+                    <div class="bg-warning h-2 rounded-full" style="width: 45%"></div>
+                  </div>
+                  <span class="text-xs text-secondary">45%</span>
+                </div>
+              </td>
+              <td>
+                <div class="flex -space-x-2">
+                  <div class="w-8 h-8 rounded-full bg-info flex items-center justify-center text-white text-xs border-2 border-elevated">AB</div>
+                  <div class="w-8 h-8 rounded-full bg-danger flex items-center justify-center text-white text-xs border-2 border-elevated">MJ</div>
+                </div>
+              </td>
+              <td class="text-sm text-secondary">Jan 20, 2026</td>
+              <td>
+                <button class="btn btn-ghost btn-sm">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="font-medium text-primary">API Development</div>
+              </td>
+              <td>
+                <span class="badge badge-neutral">Planning</span>
+              </td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 bg-tertiary rounded-full h-2">
+                    <div class="bg-primary h-2 rounded-full" style="width: 15%"></div>
+                  </div>
+                  <span class="text-xs text-secondary">15%</span>
+                </div>
+              </td>
+              <td>
+                <div class="flex -space-x-2">
+                  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs border-2 border-elevated">JD</div>
+                </div>
+              </td>
+              <td class="text-sm text-secondary">Feb 28, 2026</td>
+              <td>
+                <button class="btn btn-ghost btn-sm">View</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="../nexui/js/dropdown.js"></script>
+  <script src="../nexui/js/navbar.js"></script>
+</body>
+</html>

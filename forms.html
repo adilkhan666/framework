@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms - NexUI Examples</title>
+  <link rel="stylesheet" href="../nexui.css">
+</head>
+<body>
+  <div class="container py-12">
+    <h1 class="text-4xl font-bold text-heading mb-2">Forms</h1>
+    <p class="text-secondary mb-8">Form input components with validation states</p>
+
+    <!-- Basic Form -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Basic Form</h2>
+      <div class="card">
+        <div class="card-body">
+          <form class="flex flex-col gap-4">
+            <div>
+              <label class="block text-sm font-medium text-primary mb-2">Email</label>
+              <input type="email" class="input" placeholder="Enter your email">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-primary mb-2">Password</label>
+              <input type="password" class="input" placeholder="Enter your password">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-primary mb-2">Message</label>
+              <textarea class="input textarea" placeholder="Enter your message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Sizes -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Input Sizes</h2>
+      <div class="flex flex-col gap-3">
+        <input type="text" class="input input-sm" placeholder="Small input">
+        <input type="text" class="input" placeholder="Default input">
+        <input type="text" class="input input-lg" placeholder="Large input">
+      </div>
+    </section>
+
+    <!-- Input States -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Input States</h2>
+      <div class="flex flex-col gap-3">
+        <input type="text" class="input" placeholder="Normal state">
+        <input type="text" class="input input-success" placeholder="Success state" value="Valid input">
+        <input type="text" class="input input-error" placeholder="Error state" value="Invalid input">
+        <input type="text" class="input" placeholder="Disabled state" disabled>
+      </div>
+    </section>
+
+    <!-- Input Group -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Input Group</h2>
+      <div class="flex flex-col gap-3">
+        <div class="input-group">
+          <span class="input-addon">@</span>
+          <input type="text" class="input" placeholder="Username">
+        </div>
+        <div class="input-group">
+          <input type="text" class="input" placeholder="Amount">
+          <span class="input-addon">.00</span>
+        </div>
+        <div class="input-group">
+          <span class="input-addon">https://</span>
+          <input type="text" class="input" placeholder="website">
+          <span class="input-addon">.com</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Example -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Usage</h2>
+      <div class="bg-secondary p-4 rounded-lg overflow-x-auto">
+        <pre class="text-sm text-primary">&lt;input type="text" class="input" placeholder="Enter text"&gt;
+&lt;textarea class="input textarea" placeholder="Enter message"&gt;&lt;/textarea&gt;
+
+&lt;!-- Sizes --&gt;
+&lt;input type="text" class="input input-sm" placeholder="Small"&gt;
+&lt;input type="text" class="input input-lg" placeholder="Large"&gt;
+
+&lt;!-- States --&gt;
+&lt;input type="text" class="input input-success" placeholder="Success"&gt;
+&lt;input type="text" class="input input-error" placeholder="Error"&gt;
+
+&lt;!-- Input Group --&gt;
+&lt;div class="input-group"&gt;
+  &lt;span class="input-addon"&gt;@&lt;/span&gt;
+  &lt;input type="text" class="input" placeholder="Username"&gt;
+&lt;/div&gt;</pre>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

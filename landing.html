@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexUI - Modern CSS Framework</title>
+  <link rel="stylesheet" href="../nexui.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-sticky">
+    <div class="container flex items-center justify-between">
+      <a href="#" class="navbar-brand">
+        <span class="text-2xl font-bold text-primary">Nex</span><span class="text-2xl font-bold">UI</span>
+      </a>
+      <div class="navbar-nav">
+        <a href="#features" class="navbar-link">Features</a>
+        <a href="#components" class="navbar-link">Components</a>
+        <a href="#docs" class="navbar-link">Docs</a>
+        <a href="login.html" class="navbar-link">Login</a>
+        <button class="btn btn-primary btn-sm">Get Started</button>
+      </div>
+      <button class="navbar-toggle">
+        ☰
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="py-20">
+    <div class="container">
+      <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+        <span class="badge badge-primary mb-6">v1.0.0 Released</span>
+        <h1 class="text-5xl lg:text-6xl font-bold text-heading mb-6">
+          Build Beautiful Interfaces with NexUI
+        </h1>
+        <p class="text-xl text-secondary mb-8 leading-relaxed">
+          A modern, utility-first CSS framework with a comprehensive component library. 
+          Create stunning web applications faster than ever.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <button class="btn btn-primary btn-lg">Get Started</button>
+          <button class="btn btn-outline btn-lg">View on GitHub</button>
+        </div>
+        
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-8 mt-16 w-full">
+          <div class="text-center">
+            <div class="text-4xl font-bold text-primary mb-2">50+</div>
+            <div class="text-sm text-secondary">Components</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl font-bold text-primary mb-2">100%</div>
+            <div class="text-sm text-secondary">Customizable</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl font-bold text-primary mb-2">10KB</div>
+            <div class="text-sm text-secondary">Gzipped</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 bg-secondary">
+    <div class="container">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-heading mb-4">Why Choose NexUI?</h2>
+        <p class="text-lg text-secondary">Everything you need to build modern web applications</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card card-elevated">
+          <div class="card-body">
+            <div class="text-4xl mb-4">⚡</div>
+            <h3 class="text-xl font-semibold text-heading mb-3">Lightning Fast</h3>
+            <p class="text-secondary">Optimized for performance with minimal CSS and efficient utilities.</p>
+          </div>
+        </div>
+        
+        <div class="card card-elevated">
+          <div class="card-body">
+            <div class="text-4xl mb-4">🎨</div>
+            <h3 class="text-xl font-semibold text-heading mb-3">Beautiful Design</h3>
+            <p class="text-secondary">Pre-built components with modern aesthetics and smooth animations.</p>
+          </div>
+        </div>
+        
+        <div class="card card-elevated">
+          <div class="card-body">
+            <div class="text-4xl mb-4">🌙</div>
+            <h3 class="text-xl font-semibold text-heading mb-3">Dark Mode</h3>
+            <p class="text-secondary">Built-in theme system with automatic dark mode support.</p>
+          </div>
+        </div>
+        
+        <div class="card card-elevated">
+          <div class="card-body">
+            <div class="text-4xl mb-4">📱</div>
+            <h3 class="text-xl font-semibold text-heading mb-3">Responsive</h3>
+            <p class="text-secondary">Mobile-first approach with responsive utilities for all screen sizes.</p>
+          </div>
+        </div>
+        
+        <div class="card card-elevated">
+          <div class="card-body">
+            <div class="text-4xl mb-4">♿</div>
+            <h3 class="text-xl font-semibold text-heading mb-3">Accessible</h3>
+            <p class="text-secondary">ARIA attributes and keyboard navigation built into every component.</p>
+          </div>
+        </div>
+        
+        <div class="card card-elevated">
+          <div class="card-body">
+            <div class="text-4xl mb-4">🔧</div>
+            <h3 class="text-xl font-semibold text-heading mb-3">Customizable</h3>
+            <p class="text-secondary">CSS custom properties make theming and customization effortless.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components Showcase -->
+  <section id="components" class="py-20">
+    <div class="container">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-heading mb-4">Component Library</h2>
+        <p class="text-lg text-secondary">Pre-built components ready to use in your projects</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Buttons Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Buttons</h3>
+            <p class="card-description">Multiple variants and sizes</p>
+          </div>
+          <div class="card-body">
+            <div class="flex flex-wrap gap-3">
+              <button class="btn btn-primary">Primary</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="btn btn-outline">Outline</button>
+              <button class="btn btn-success">Success</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Alerts</h3>
+            <p class="card-description">Contextual feedback messages</p>
+          </div>
+          <div class="card-body flex flex-col gap-3">
+            <div class="alert alert-success">
+              <div class="alert-content">
+                <div class="alert-description">Success! Your action was completed.</div>
+              </div>
+            </div>
+            <div class="alert alert-warning">
+              <div class="alert-content">
+                <div class="alert-description">Warning! Please check your input.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Badges</h3>
+            <p class="card-description">Status indicators and labels</p>
+          </div>
+          <div class="card-body">
+            <div class="flex flex-wrap gap-3">
+              <span class="badge badge-primary">Primary</span>
+              <span class="badge badge-success">Success</span>
+              <span class="badge badge-warning">Warning</span>
+              <span class="badge badge-danger">Danger</span>
+              <span class="badge badge-info">Info</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Inputs Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Form Inputs</h3>
+            <p class="card-description">Beautiful form controls</p>
+          </div>
+          <div class="card-body flex flex-col gap-3">
+            <input type="text" class="input" placeholder="Enter text...">
+            <div class="input-group">
+              <span class="input-addon">@</span>
+              <input type="text" class="input" placeholder="Username">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Example Section -->
+  <section class="py-20 bg-secondary">
+    <div class="container">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-heading mb-4">Easy to Use</h2>
+        <p class="text-lg text-secondary">Get started with just a few lines of code</p>
+      </div>
+
+      <div class="card card-elevated max-w-3xl mx-auto">
+        <div class="card-body">
+          <div class="bg-primary p-6 rounded-lg overflow-x-auto">
+            <pre class="text-sm text-white"><code>&lt;!-- Include NexUI --&gt;
+&lt;link rel="stylesheet" href="nexui.css"&gt;
+
+&lt;!-- Use components --&gt;
+&lt;button class="btn btn-primary"&gt;Click Me&lt;/button&gt;
+
+&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3 class="text-xl font-semibold"&gt;Hello NexUI!&lt;/h3&gt;
+    &lt;p class="text-secondary"&gt;Beautiful UI in seconds.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20">
+    <div class="container">
+      <div class="card card-elevated">
+        <div class="card-body text-center py-12">
+          <h2 class="text-4xl font-bold text-heading mb-4">Ready to Get Started?</h2>
+          <p class="text-lg text-secondary mb-8">Join thousands of developers building with NexUI</p>
+          <div class="flex flex-wrap gap-4 justify-center">
+            <button class="btn btn-primary btn-lg">Download NexUI</button>
+            <button class="btn btn-outline btn-lg">Read Documentation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-secondary border-t border-primary">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="text-xl font-bold mb-4">
+            <span class="text-primary">Nex</span>UI
+          </div>
+          <p class="text-secondary text-sm">Modern CSS framework for rapid UI development.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-heading mb-4">Product</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#" class="text-secondary text-sm hover:text-primary">Features</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Components</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Examples</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Pricing</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-semibold text-heading mb-4">Resources</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#" class="text-secondary text-sm hover:text-primary">Documentation</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Guides</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Blog</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Support</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-semibold text-heading mb-4">Company</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#" class="text-secondary text-sm hover:text-primary">About</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Careers</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Contact</a>
+            <a href="#" class="text-secondary text-sm hover:text-primary">Legal</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-primary mt-8 pt-8 text-center">
+        <p class="text-secondary text-sm">© 2025 NexUI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../nexui/js/navbar.js"></script>
+</body>
+</html>

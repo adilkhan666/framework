@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cards - NexUI Examples</title>
+  <link rel="stylesheet" href="../nexui.css">
+</head>
+<body>
+  <div class="container py-12">
+    <h1 class="text-4xl font-bold text-heading mb-2">Cards</h1>
+    <p class="text-secondary mb-8">Versatile container components for grouping content</p>
+
+    <!-- Basic Card -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Basic Card</h2>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Card Title</h3>
+          <p class="card-description">Card description goes here</p>
+        </div>
+        <div class="card-body">
+          <p class="text-secondary">This is the card body content. You can put any content here including text, images, forms, and more.</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary">Action</button>
+          <button class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card Grid -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Card Grid</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card card-hover">
+          <div class="card-body">
+            <h3 class="text-xl font-semibold text-heading mb-2">Feature One</h3>
+            <p class="text-secondary">Description of the first feature with hover effect.</p>
+          </div>
+        </div>
+        <div class="card card-hover">
+          <div class="card-body">
+            <h3 class="text-xl font-semibold text-heading mb-2">Feature Two</h3>
+            <p class="text-secondary">Description of the second feature with hover effect.</p>
+          </div>
+        </div>
+        <div class="card card-hover">
+          <div class="card-body">
+            <h3 class="text-xl font-semibold text-heading mb-2">Feature Three</h3>
+            <p class="text-secondary">Description of the third feature with hover effect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elevated Card -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Elevated Card</h2>
+      <div class="card card-elevated">
+        <div class="card-body">
+          <h3 class="text-xl font-semibold text-heading mb-2">Elevated Card</h3>
+          <p class="text-secondary">This card has a shadow effect to elevate it from the page.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Card -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Interactive Card</h2>
+      <div class="card card-interactive">
+        <div class="card-body">
+          <h3 class="text-xl font-semibold text-heading mb-2">Interactive Card</h3>
+          <p class="text-secondary">Click or hover this card to see the interactive effect.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Example -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-heading mb-4">Usage</h2>
+      <div class="bg-secondary p-4 rounded-lg overflow-x-auto">
+        <pre class="text-sm text-primary">&lt;div class="card"&gt;
+  &lt;div class="card-header"&gt;
+    &lt;h3 class="card-title"&gt;Card Title&lt;/h3&gt;
+    &lt;p class="card-description"&gt;Card description&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    Card content goes here
+  &lt;/div&gt;
+  &lt;div class="card-footer"&gt;
+    &lt;button class="btn btn-primary"&gt;Action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

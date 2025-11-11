@@ -1,0 +1,31 @@
+/**
+ * Additional styles for demo pages
+ */
+
+/* Minimum height utility */
+.min-h-screen {
+  min-height: 100vh;
+}
+
+/* Max width utilities */
+.max-w-md {
+  max-width: 28rem;
+}
+
+.max-w-3xl {
+  max-width: 48rem;
+}
+
+.max-w-4xl {
+  max-width: 56rem;
+}
+
+/* Negative space for overlapping elements */
+.-space-x-2 > * + * {
+  margin-left: -0.5rem;
+}
+
+/* Custom progress bar styling */
+.bg-tertiary {
+  background-color: var(--bg-tertiary);
+}
